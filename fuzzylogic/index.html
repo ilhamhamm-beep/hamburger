@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Kualitas Tidur</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg: #0b0f17;
+  --card: #111826;
+  --card2: #161f30;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8eef7;
+  --muted: #5a6a82;
+  --muted2: #8898a8;
+  --blue: #5b9cf6;
+  --indigo: #818cf8;
+  --green: #34d399;
+  --orange: #fb923c;
+  --red: #f87171;
+  --purple: #a78bfa;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+/* background */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle 600px at 10% 10%, rgba(91,156,246,0.06), transparent),
+    radial-gradient(circle 500px at 90% 90%, rgba(167,139,250,0.06), transparent);
+  pointer-events:none;
+}
+
+.wrap {
+  position:relative;
+  width:100%;
+  max-width:520px;
+}
+
+/* header */
+.logo {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:32px;
+}
+.logo-icon {
+  width:40px;height:40px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.logo-text {
+  font-family:'Instrument Serif', serif;
+  font-size:28px;
+  color: var(--text);
+  letter-spacing:-0.5px;
+}
+.logo-text span {
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* main card */
+.card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:24px;
+  padding:32px;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+}
+
+/* section titles */
+.sec-label {
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:14px;
+}
+
+/* input group spacing */
+.field {margin-bottom:26px;}
+
+/* chips */
+.chips {display:flex;flex-wrap:wrap;gap:8px;}
+.chip {
+  padding:8px 18px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:100px;
+  font-size:14px;font-weight:500;
+  color:var(--muted2);
+  cursor:pointer;
+  transition:all 0.18s ease;
+  user-select:none;
+}
+.chip:hover {border-color:var(--border2);color:var(--text);}
+.chip.active {
+  background:rgba(91,156,246,0.15);
+  border-color:rgba(91,156,246,0.5);
+  color:var(--blue);
+}
+
+/* custom input */
+.custom-wrap {
+  display:none;
+  margin-top:10px;
+}
+.custom-wrap.show{display:block;}
+.custom-input {
+  width:100%;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px 16px;
+  color:var(--text);
+  font-size:14px;
+  font-family:'Outfit',sans-serif;
+  outline:none;
+  transition:border-color 0.2s;
+}
+.custom-input:focus{border-color:rgba(91,156,246,0.5);}
+.custom-input::placeholder{color:var(--muted);}
+
+/* separator */
+.sep{height:1px;background:var(--border);margin:24px 0;}
+
+/* slider */
+.slider-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;}
+input[type=range]{
+  -webkit-appearance:none;
+  flex:1;height:5px;
+  background:var(--card2);
+  border-radius:99px;
+  outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:22px;height:22px;
+  background:var(--blue);
+  border-radius:50%;
+  border:3px solid var(--bg);
+  box-shadow:0 0 0 3px rgba(91,156,246,0.3);
+  transition:box-shadow 0.2s;
+}
+input[type=range]:hover::-webkit-slider-thumb{
+  box-shadow:0 0 0 6px rgba(91,156,246,0.25);
+}
+.slider-num{
+  font-family:'Instrument Serif',serif;
+  font-size:28px;
+  color:var(--blue);
+  min-width:32px;
+  text-align:center;
+  transition:color 0.3s;
+}
+.slider-tags{
+  display:flex;justify-content:space-between;
+  font-size:11.5px;color:var(--muted);
+  margin-top:4px;
+}
+.slider-desc{
+  margin-top:6px;
+  font-size:13px;font-weight:500;
+  color:var(--muted2);
+  text-align:center;
+  min-height:20px;
+  transition:color 0.3s;
+}
+
+/* button */
+.btn {
+  width:100%;
+  padding:16px;
+  background:linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+  border:none;border-radius:14px;
+  color:#fff;
+  font-family:'Outfit',sans-serif;
+  font-size:15px;font-weight:600;
+  letter-spacing:0.02em;
+  cursor:pointer;
+  transition:transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+  box-shadow:0 4px 24px rgba(91,156,246,0.3);
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(91,156,246,0.4);}
+.btn:active{transform:translateY(0);}
+
+/* ─── RESULT ─── */
+.result{
+  display:none;
+  margin-top:28px;
+}
+.result.show{
+  display:block;
+  animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* score display */
+.score-display{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px 24px;
+  text-align:center;
+  margin-bottom:16px;
+  position:relative;
+  overflow:hidden;
+}
+.score-display::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background: radial-gradient(circle at 50% 0%, var(--glow-color, rgba(91,156,246,0.08)), transparent 60%);
+  transition: --glow-color 0.5s;
+}
+.score-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 14px;
+  border-radius:100px;
+  font-size:12px;font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.score-number{
+  font-family:'Instrument Serif',serif;
+  font-size:72px;
+  line-height:1;
+  margin-bottom:4px;
+  background:linear-gradient(135deg, var(--score-c1, var(--blue)), var(--score-c2, var(--indigo)));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.score-sub{font-size:13px;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;}
+
+/* gauge bar */
+.gauge-wrap{
+  margin-top:20px;
+  height:8px;
+  background:rgba(255,255,255,0.05);
+  border-radius:99px;
+  overflow:hidden;
+}
+.gauge-fill{
+  height:100%;
+  border-radius:99px;
+  width:0%;
+  transition:width 1s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* component bars */
+.components{
+  display:grid;gap:12px;
+  margin-bottom:16px;
+}
+.comp-item{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+}
+.comp-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:10px;
+}
+.comp-name{
+  font-size:13px;font-weight:500;
+  color:var(--muted2);
+  display:flex;align-items:center;gap:7px;
+}
+.comp-name .dot{
+  width:7px;height:7px;
+  border-radius:50%;
+}
+.comp-val{
+  font-family:'Instrument Serif',serif;
+  font-size:18px;
+  color:var(--text);
+}
+.comp-bar{
+  height:4px;
+  background:rgba(255,255,255,0.05);
+  border-radius:99px;
+  overflow:hidden;
+}
+.comp-bar-fill{
+  height:100%;
+  border-radius:99px;
+  width:0%;
+  transition:width 0.9s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* tip */
+.tip{
+  display:flex;align-items:flex-start;gap:12px;
+  background:rgba(91,156,246,0.06);
+  border:1px solid rgba(91,156,246,0.12);
+  border-radius:14px;
+  padding:16px;
+  font-size:13.5px;
+  line-height:1.65;
+  color:var(--muted2);
+}
+.tip-icon{font-size:18px;flex-shrink:0;margin-top:1px;}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="card">
+
+    <!-- Durasi Tidur -->
+    <div class="field">
+      <div class="sec-label">Durasi Tidur (jam)</div>
+      <div class="chips" id="lamaChips">
+        <div class="chip" data-val="4"  onclick="pick('lama',this)">4 jam</div>
+        <div class="chip" data-val="5"  onclick="pick('lama',this)">5 jam</div>
+        <div class="chip" data-val="6"  onclick="pick('lama',this)">6 jam</div>
+        <div class="chip active" data-val="7" onclick="pick('lama',this)">7 jam</div>
+        <div class="chip" data-val="8"  onclick="pick('lama',this)">8 jam</div>
+        <div class="chip" data-val="9"  onclick="pick('lama',this)">9 jam</div>
+        <div class="chip" data-val="other" onclick="pick('lama',this)">Lainnya…</div>
+      </div>
+      <div class="custom-wrap" id="lamaCustom">
+        <input class="custom-input" type="number" id="lamaInput" placeholder="Jam tidur, contoh: 5.5" min="0" max="24" step="0.5">
+      </div>
+    </div>
+
+    <!-- Frekuensi Terbangun -->
+    <div class="field">
+      <div class="sec-label">Berapa kali terbangun malam ini?</div>
+      <div class="chips" id="bangunChips">
+        <div class="chip active" data-val="0" onclick="pick('bangun',this)">Tidak sama sekali</div>
+        <div class="chip" data-val="1" onclick="pick('bangun',this)">1× </div>
+        <div class="chip" data-val="2" onclick="pick('bangun',this)">2×</div>
+        <div class="chip" data-val="3" onclick="pick('bangun',this)">3×</div>
+        <div class="chip" data-val="4" onclick="pick('bangun',this)">4×</div>
+        <div class="chip" data-val="5" onclick="pick('bangun',this)">5× lebih</div>
+      </div>
+    </div>
+
+    <!-- Tingkat Lelah -->
+    <div class="field">
+      <div class="sec-label">Seberapa segar perasaanmu saat bangun?</div>
+      <div class="slider-row">
+        <input type="range" id="lelahRange" min="1" max="10" value="3" oninput="updateSlider(this.value)">
+        <div class="slider-num" id="sliderNum">3</div>
+      </div>
+      <div class="slider-tags">
+        <span>😴 Sangat Segar</span>
+        <span>😵 Sangat Lelah</span>
+      </div>
+      <div class="slider-desc" id="sliderDesc">Cukup Segar</div>
+    </div>
+
+    <div class="sep"></div>
+
+    <button class="btn" onclick="hitung()">
+      <span>✨</span>
+      <span>Analisis Kualitas Tidur</span>
+    </button>
+
+    <!-- RESULT -->
+    <div class="result" id="hasil">
+
+      <div class="sep" style="margin-top:28px;margin-bottom:24px;"></div>
+
+      <div class="score-display" id="scoreDisplay">
+        <div class="score-tag" id="scoreBadge"></div>
+        <div class="score-number" id="scoreNum">0</div>
+        <div class="score-sub">Skor Kualitas Tidur</div>
+        <div class="gauge-wrap">
+          <div class="gauge-fill" id="gaugeFill"></div>
+        </div>
+      </div>
+
+      <div class="components">
+        <div class="comp-item">
+          <div class="comp-top">
+            <div class="comp-name"><span class="dot" style="background:var(--blue)"></span>Kecukupan Durasi</div>
+            <div class="comp-val" id="c1v">—</div>
+          </div>
+          <div class="comp-bar"><div class="comp-bar-fill" id="c1b" style="background:var(--blue)"></div></div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-top">
+            <div class="comp-name"><span class="dot" style="background:var(--purple)"></span>Kedalaman Tidur</div>
+            <div class="comp-val" id="c2v">—</div>
+          </div>
+          <div class="comp-bar"><div class="comp-bar-fill" id="c2b" style="background:var(--purple)"></div></div>
+        </div>
+        <div class="comp-item">
+          <div class="comp-top">
+            <div class="comp-name"><span class="dot" style="background:var(--green)"></span>Tingkat Kesegaran</div>
+            <div class="comp-val" id="c3v">—</div>
+          </div>
+          <div class="comp-bar"><div class="comp-bar-fill" id="c3b" style="background:var(--green)"></div></div>
+        </div>
+      </div>
+
+      <div class="tip">
+        <div class="tip-icon">💡</div>
+        <div id="tipText"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// STATE
+const state = { lama: '7', bangun: '0' };
+
+const lelahLabel = {
+  1:'Sangat Segar', 2:'Segar', 3:'Cukup Segar', 4:'Sedikit Lelah',
+  5:'Netral', 6:'Agak Lelah', 7:'Lelah', 8:'Sangat Lelah',
+  9:'Sangat Berat', 10:'Sangat Lelah Sekali'
+};
+
+// CHIP PICKER
+function pick(type, el) {
+  el.closest('.chips').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  state[type] = el.dataset.val;
+  const cw = type === 'lama' ? 'lamaCustom' : null;
+  if (cw) document.getElementById(cw).classList.toggle('show', el.dataset.val === 'other');
+}
+
+// SLIDER
+function updateSlider(v) {
+  v = parseInt(v);
+  document.getElementById('sliderNum').textContent = v;
+  document.getElementById('sliderDesc').textContent = lelahLabel[v] || '';
+  // Color from green → red
+  const pct = (v-1)/9;
+  const c = lerpColor([52,211,153], [248,113,113], pct);
+  document.getElementById('sliderNum').style.color = c;
+  document.getElementById('sliderDesc').style.color = c;
+}
+updateSlider(3);
+
+function lerpColor(a, b, t) {
+  const r = Math.round(a[0] + (b[0]-a[0])*t);
+  const g = Math.round(a[1] + (b[1]-a[1])*t);
+  const bl = Math.round(a[2] + (b[2]-a[2])*t);
+  return `rgb(${r},${g},${bl})`;
+}
+
+function getVal(type) {
+  if (state[type] === 'other') {
+    const id = type === 'lama' ? 'lamaInput' : 'bangunInput';
+    return parseFloat(document.getElementById(id).value) || 0;
+  }
+  return parseFloat(state[type]);
+}
+
+// ─────────────────────────────────────────────────────────────
+// FUZZY LOGIC — diperbaiki agar output lebih akurat
+// ─────────────────────────────────────────────────────────────
+function trapMF(x, a, b, c, d) {
+  // Trapezoid membership function
+  if (x <= a || x >= d) return 0;
+  if (x >= b && x <= c) return 1;
+  if (x < b) return (x - a) / (b - a);
+  return (d - x) / (d - c);
+}
+function triMF(x, a, b, c) {
+  if (x <= a || x >= c) return 0;
+  if (x === b) return 1;
+  if (x < b) return (x - a) / (b - a);
+  return (c - x) / (c - b);
+}
+
+function fuzzify(lama, bangun, lelah) {
+  // ── DURASI TIDUR ──
+  // Kurang: < 6 jam
+  const t_kurang = trapMF(lama, 0, 0, 5, 6.5);
+  // Normal: 6–9 jam (ideal 7–8)
+  const t_normal = trapMF(lama, 5.5, 6.5, 8, 9.5);
+  // Lebih: > 9 jam
+  const t_lebih  = trapMF(lama, 8.5, 9.5, 24, 24);
+
+  // ── FREKUENSI TERBANGUN ──
+  // Sedikit: 0–2x
+  const b_sedikit = trapMF(bangun, -1, 0, 1, 3);
+  // Sedang: 2–4x
+  const b_sedang  = triMF(bangun, 1, 3, 5);
+  // Banyak: >= 4x
+  const b_banyak  = trapMF(bangun, 3, 5, 20, 20);
+
+  // ── TINGKAT LELAH (1=segar, 10=lelah) ──
+  // Segar: 1–4
+  const l_segar  = trapMF(lelah, 0, 1, 3, 5);
+  // Sedang: 4–7
+  const l_sedang = triMF(lelah, 3, 5.5, 8);
+  // Lelah: 7–10
+  const l_lelah  = trapMF(lelah, 6, 8, 10, 11);
+
+  return {
+    t_kurang, t_normal, t_lebih,
+    b_sedikit, b_sedang, b_banyak,
+    l_segar, l_sedang, l_lelah
+  };
+}
+
+function applyRules(f) {
+  const min = (...args) => Math.min(...args);
+  const { t_kurang, t_normal, t_lebih, b_sedikit, b_sedang, b_banyak, l_segar, l_sedang, l_lelah } = f;
+
+  // Output fuzzy sets: Buruk(20), Cukup(50), Baik(75), Sangat_Baik(92)
+  const rules = [
+    // SANGAT BAIK (92): durasi normal + jarang terbangun + segar
+    { val: 92, fire: min(t_normal, b_sedikit, l_segar) },
+    // BAIK (75): normal + sedikit terbangun + sedang lelahnya
+    { val: 75, fire: min(t_normal, b_sedikit, l_sedang) },
+    // BAIK (75): normal + sedikit terbangun (segar/sedang)
+    { val: 75, fire: min(t_normal, b_sedang, l_segar) },
+    // CUKUP (50): tidur lebih + segar
+    { val: 50, fire: min(t_lebih, l_segar) },
+    // CUKUP (50): normal + banyak terbangun + segar
+    { val: 50, fire: min(t_normal, b_sedang, l_sedang) },
+    // CUKUP (50): kurang tidur tapi masih segar
+    { val: 50, fire: min(t_kurang, l_segar) },
+    // BURUK (20): kurang tidur + lelah
+    { val: 20, fire: min(t_kurang, l_lelah) },
+    // BURUK (20): sering terbangun + lelah
+    { val: 20, fire: min(b_banyak, l_lelah) },
+    // BURUK (20): sering terbangun + sedang
+    { val: 20, fire: min(b_banyak, l_sedang) },
+    // CUKUP-BURUK (35): kurang + sering terbangun
+    { val: 35, fire: min(t_kurang, b_banyak) },
+    // BURUK (20): tidur lebih + masih lelah
+    { val: 20, fire: min(t_lebih, l_lelah) },
+    // CUKUP (50): tidur lebih + sedang
+    { val: 50, fire: min(t_lebih, l_sedang) },
+    // CUKUP (50): normal + banyak terbangun + segar
+    { val: 50, fire: min(t_normal, b_banyak, l_segar) },
+    // BURUK (20): normal + banyak terbangun + lelah
+    { val: 20, fire: min(t_normal, b_banyak, l_lelah) },
+  ];
+
+  // Defuzzifikasi: weighted average
+  let num = 0, den = 0;
+  rules.forEach(r => { num += r.val * r.fire; den += r.fire; });
+  return den > 0 ? num / den : 50;
+}
+
+// Component scores
+function componentScore(lama, bangun, lelah) {
+  // Kecukupan durasi (optimal 7-9 jam)
+  const ideal_dur = Math.max(0, 1 - Math.abs(lama - 8) / 4);
+  const c1 = Math.round(Math.min(1, ideal_dur) * 100);
+
+  // Kedalaman tidur (berdasarkan frekuensi terbangun)
+  const c2 = Math.round(Math.max(0, 1 - bangun / 5) * 100);
+
+  // Kesegaran (invers tingkat lelah)
+  const c3 = Math.round(((10 - lelah) / 9) * 100);
+
+  return { c1, c2, c3 };
+}
+
+// ─────────────────────────────────────────────────────────────
+function hitung() {
+  const lama   = getVal('lama');
+  const bangun = getVal('bangun');
+  const lelah  = parseFloat(document.getElementById('lelahRange').value);
+
+  const f = fuzzify(lama, bangun, lelah);
+  const skor = applyRules(f);
+  const { c1, c2, c3 } = componentScore(lama, bangun, lelah);
+
+  // Kategori berdasarkan skor
+  let badge, badgeColor, badgeBg, tip;
+  let gc1, gc2; // gauge gradient colors
+
+  if (skor >= 75) {
+    badge = '✦ Kualitas Baik';
+    badgeColor = '#34d399'; badgeBg = 'rgba(52,211,153,0.12)';
+    gc1 = '#34d399'; gc2 = '#5b9cf6';
+    tip = `Tidurmu malam ini berkualitas baik! Durasi ${lama} jam dengan ${bangun > 0 ? bangun + '× terbangun' : 'tanpa terbangun'} menunjukkan pola istirahat yang sehat. Pertahankan jadwal tidur konsisten, dan pastikan kamarmu gelap serta sejuk untuk menjaga kualitas ini.`;
+  } else if (skor >= 50) {
+    badge = '◆ Kualitas Cukup';
+    badgeColor = '#fb923c'; badgeBg = 'rgba(251,146,60,0.12)';
+    gc1 = '#fb923c'; gc2 = '#f59e0b';
+    if (lama < 6) tip = `Tidurmu ${lama} jam terbilang kurang dari kebutuhan ideal (7–9 jam). Coba tidur 30 menit lebih awal setiap malam secara bertahap hingga mencapai durasi yang cukup. Hindari kafein setelah pukul 14.00.`;
+    else if (bangun >= 3) tip = `Kamu terbangun ${bangun}× semalam, yang mengganggu siklus tidur dalam. Coba kurangi asupan cairan 2 jam sebelum tidur, dan periksa apakah ada faktor lingkungan (cahaya, kebisingan) yang membangunkanmu.`;
+    else tip = `Kualitas tidurmu cukup, namun masih bisa lebih baik. Coba terapkan rutinitas wind-down 30 menit sebelum tidur: jauhkan layar, redupkan lampu, dan lakukan relaksasi ringan.`;
+  } else {
+    badge = '✗ Kualitas Buruk';
+    badgeColor = '#f87171'; badgeBg = 'rgba(248,113,113,0.12)';
+    gc1 = '#f87171'; gc2 = '#fb7185';
+    if (lama < 5 && lelah >= 7) tip = `Hanya ${lama} jam tidur dengan tingkat kelelahan tinggi adalah tanda serius. Kurang tidur kronis berdampak pada konsentrasi, imun, dan kesehatan jantung. Prioritaskan istirahat malam ini dan konsultasikan ke dokter jika ini sudah berlangsung lama.`;
+    else if (bangun >= 4) tip = `Terbangun ${bangun}× semalam sangat mengganggu kualitas tidur. Ini bisa disebabkan sleep apnea, kecemasan, atau kondisi medis lain. Sangat disarankan untuk berkonsultasi dengan dokter spesialis tidur.`;
+    else tip = `Kualitas tidurmu perlu perhatian serius. Evaluasi kebiasaan sebelum tidur, stres, dan lingkungan tidurmu. Terapkan sleep hygiene yang ketat dan pertimbangkan konsultasi dengan tenaga kesehatan jika berlanjut.`;
+  }
+
+  // ── RENDER ──
+  const el = document.getElementById('hasil');
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+
+  // Badge
+  const badgeEl = document.getElementById('scoreBadge');
+  badgeEl.textContent = badge;
+  badgeEl.style.color = badgeColor;
+  badgeEl.style.background = badgeBg;
+  badgeEl.style.border = `1px solid ${badgeColor}33`;
+
+  // Score number color
+  document.documentElement.style.setProperty('--score-c1', gc1);
+  document.documentElement.style.setProperty('--score-c2', gc2);
+
+  // Animate number count-up
+  const numEl = document.getElementById('scoreNum');
+  numEl.textContent = '0';
+  let startTime = null;
+  const duration = 900;
+  function countUp(ts) {
+    if (!startTime) startTime = ts;
+    const p = Math.min((ts - startTime) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    numEl.textContent = (skor * ease).toFixed(1);
+    if (p < 1) requestAnimationFrame(countUp);
+    else numEl.textContent = skor.toFixed(1);
+  }
+  requestAnimationFrame(countUp);
+
+  // Gauge
+  setTimeout(() => {
+    const gf = document.getElementById('gaugeFill');
+    gf.style.background = `linear-gradient(90deg, ${gc1}, ${gc2})`;
+    gf.style.width = Math.min(skor, 100) + '%';
+  }, 80);
+
+  // Components
+  const comps = [
+    { vId:'c1v', bId:'c1b', val:c1, color:'var(--blue)' },
+    { vId:'c2v', bId:'c2b', val:c2, color:'var(--purple)' },
+    { vId:'c3v', bId:'c3b', val:c3, color:'var(--green)' },
+  ];
+  comps.forEach(({ vId, bId, val, color }) => {
+    document.getElementById(vId).textContent = val + '%';
+    document.getElementById(bId).style.width = '0%';
+    setTimeout(() => { document.getElementById(bId).style.width = val + '%'; }, 120);
+  });
+
+  document.getElementById('tipText').textContent = tip;
+  el.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+</script>
+</body>
+</html>
